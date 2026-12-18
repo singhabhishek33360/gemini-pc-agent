@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemini-pc-agent"
+version = "2.0.0"
+description = "Connect your PC or laptop directly to Gemini AI with one-prompt automated setup and safe natural-language control."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "google-genai>=3.0.0",
+    "python-dotenv>=1.0.0",
+    "psutil>=5.9.0",
+]
+
+[project.scripts]
+gemini-pc = "agent.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["agent*"]
